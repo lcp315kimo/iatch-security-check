@@ -4,33 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>農田水利署臺中管理處資安檢查結果</title>
-<meta name="description" content="每日公開網路與暗網公開情報檢查：農田水利署臺中管理處、tch.ia.gov.tw、iatch.nat.gov.tw">
+<meta name="description" content="公開網路與暗網公開情報檢查：農田水利署臺中管理處、tch.ia.gov.tw、iatch.nat.gov.tw，可查詢歷史發現事件">
 <style>
-:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;line-height:1.7}
-main{max-width:860px;margin:0 auto;padding:32px 20px 56px}h1{font-size:1.7rem;line-height:1.35}
+:root{color-scheme:light dark;--border:#8886;--accent:#1565c0}
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;line-height:1.7}
+main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:1.7rem;line-height:1.35}h2{margin-top:2em}
 .status{border:1px solid #2e7d32;border-radius:14px;padding:18px 20px;margin:22px 0}
-.big{font-size:1.35rem;font-weight:700}.muted{opacity:.75}code{word-break:break-all}
-li{margin:.35em 0}a{color:#1565c0}@media(prefers-color-scheme:dark){a{color:#82b1ff}}
+.status.alert{border-color:#c62828}
+.big{font-size:1.35rem;font-weight:700}.muted{opacity:.75}
+code{word-break:break-all}a{color:var(--accent)}
+@media(prefers-color-scheme:dark){a{color:#82b1ff}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.controls input[type=search]{flex:1 1 240px;padding:10px 12px;font-size:1rem;border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit}
+.controls select,.controls input[type=date]{padding:10px;font-size:1rem;border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit}
+.card{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.badge{display:inline-block;font-size:.82rem;border:1px solid var(--border);border-radius:999px;padding:1px 10px;margin-right:8px}
+.badge.direct{border-color:#c62828;color:#c62828;font-weight:700}
+.badge.related{border-color:#ef6c00;color:#ef6c00}
+.badge.routine{opacity:.8}
+.meta{font-size:.92rem;opacity:.8}
+.check{border-left:3px solid var(--border);padding:6px 0 6px 14px;margin:14px 0}
 </style>
 </head>
 <body><main>
 <h1>農田水利署臺中管理處資安檢查結果</h1>
-<p class="muted">監測對象：農田水利署臺中管理處、<code>tch.ia.gov.tw</code>、<code>iatch.nat.gov.tw</code></p>
-<section class="status">
-<div class="big">未發現直接相關資安事件（0 件）</div>
-<p>最近檢查：2026 年 12 月 14 日 08:30（Asia/Taipei）<br>
-搜尋範圍：公開網路 ＋ 暗網公開情報</p>
-</section>
+<p class="muted">監測對象：農田水利署臺中管理處、<code>tch.ia.gov.tw</code>、<code>iatch.nat.gov.tw</code><br>
+檢查頻率：每天 07:00 與 12:00（Asia/Taipei），搜尋範圍包含公開網路與暗網公開情報</p>
+
+<section class="status" id="status"><div class="big">載入最新檢查結果中…</div></section>
+
+<h2>查詢歷史發現事件</h2>
+<p>可依關鍵字、分類與日期查詢歷次檢查的發現紀錄。分類說明：<strong>直接事件</strong>＝直接與臺中管理處或監測網域有關；<strong>相關事件</strong>＝農田水利署其他管理處或署本部事件；<strong>例行紀錄</strong>＝查檢、演練、漏洞預警處理等例行資安作業。</p>
+<div class="controls">
+<input type="search" id="q" placeholder="輸入關鍵字，例如：石門、Fortinet、勒索、外洩" aria-label="關鍵字搜尋">
+<select id="cat" aria-label="分類篩選">
+<option value="">全部分類</option>
+<option value="direct">直接事件</option>
+<option value="related">相關事件</option>
+<option value="routine">例行紀錄</option>
+</select>
+<input type="date" id="from" aria-label="起始日期">
+<input type="date" id="to" aria-label="結束日期">
+</div>
+<p class="muted" id="count"></p>
+<div id="results"></div>
+
+<h2>檢查歷史</h2>
+<div id="checks"></div>
+
 <h2>檢查方式</h2>
-<p>每天早上 06:00（Asia/Taipei）搜尋公開新聞、政府網站與公開資料，並監測勒索軟體洩漏網站的公開追蹤、資安研究人員與媒體對暗網販售或公布資料的報導，以及外洩資料與憑證外洩的公開紀錄。本檢查不直接連入 .onion 網站，也不下載或購買疑似竊取的資料；暗網來源的宣稱會標明為尚未證實，並盡量交叉查證。</p>
+<p>每天 07:00 與 12:00（Asia/Taipei）搜尋公開新聞、政府網站與公開資料，並監測勒索軟體洩漏網站的公開追蹤、資安研究人員與媒體對暗網販售或公布資料的報導，以及外洩資料與憑證外洩的公開紀錄。本檢查不直接連入 .onion 網站，也不下載或購買疑似竊取的資料；暗網來源的宣稱會標明為尚未證實，並盡量交叉查證。</p>
+
 <h2>如何解讀「未發現」</h2>
 <p>「未發現」表示在公開可查的來源中，沒有找到直接連結臺中管理處或上述網域的資安事件報告；這不代表能證明沒有未公開的內部事件。其他管理處的事件、例行資安檢測與一般暗網趨勢報導，不列為臺中管理處的直接事件。</p>
-<h2>參考來源</h2>
-<ul>
-<li><a href="https://www.iatch.nat.gov.tw/zh-tw/open/MeasurePage?a=10382&amp;y=2026&amp;id=%E8%87%BA%E4%B8%AD%E7%AE%A1%E7%90%86%E8%99%952026%E5%B9%B401%E6%9C%88">臺中管理處 2026 年 1 月行政措施</a></li>
-<li><a href="https://www.iatch.nat.gov.tw/zh-tw/open/MeasurePage?a=10382&amp;y=2026&amp;id=%E8%87%BA%E4%B8%AD%E7%AE%A1%E7%90%86%E8%99%952026%E5%B9%B408%E6%9C%88">臺中管理處 2026 年 8 月行政措施</a></li>
-<li><a href="https://www.iatch.nat.gov.tw/zh-tw/open/MeasurePage?a=10382&amp;y=2026&amp;id=%E8%87%BA%E4%B8%AD%E7%AE%A1%E7%90%86%E8%99%952026%E5%B9%B409%E6%9C%88">臺中管理處 2026 年 9 月行政措施</a></li>
-<li>其他管理處事件（非臺中管理處）：<a href="https://news.ltn.com.tw/news/politics/breakingnews/4793269">自由時報石門管理處攝影機事件報導</a>、<a href="https://www.cna.com.tw/news/aipl/202410110160.aspx">中央社後續報導</a></li>
-</ul>
-<p class="muted">本頁為公開檢查結果摘要，不含個人資訊。每日檢查後自動更新。</p>
-</main></body></html>
+
+<p class="muted">本頁為公開檢查結果摘要，不含個人資訊。每次檢查後同步更新，歷史紀錄保留於本頁供查詢。</p>
+</main>
+<script>
+const CAT={direct:"直接事件",related:"相關事件",routine:"例行紀錄"};
+let DATA=null;
+function fmt(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return iso;
+return d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function allFindings(){const out=[];(DATA.checks||[]).forEach(c=>{(c.findings||[]).forEach(f=>out.push({...f,checkedAt:c.checkedAt}));});return out;}
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const cat=document.getElementById("cat").value;
+  const from=document.getElementById("from").value, to=document.getElementById("to").value;
+  const items=allFindings().filter(f=>{
+    if(cat&&f.category!==cat)return false;
+    const day=(f.publishedAt||f.checkedAt||"").slice(0,10);
+    if(from&&day<from)return false;
+    if(to&&day>to)return false;
+    if(q){const hay=(f.title+" "+f.source+" "+(f.reason||"")+" "+(CAT[f.category]||"")).toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  });
+  document.getElementById("count").textContent="共 "+items.length+" 筆發現紀錄";
+  document.getElementById("results").innerHTML=items.length?items.map(f=>
+    '<article class="card"><span class="badge '+esc(f.category)+'">'+esc(CAT[f.category]||f.category)+'</span>'+
+    '<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+'</a>'+
+    '<div class="meta">來源：'+esc(f.source)+(f.publishedAt?'｜發布：'+esc(f.publishedAt):"")+'｜發現於檢查：'+esc(fmt(f.checkedAt))+'</div>'+
+    (f.reason?'<div>'+esc(f.reason)+'</div>':"")+'</article>').join("")
+    :'<p class="muted">沒有符合條件的紀錄。</p>';
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  DATA=d;
+  const latest=(d.checks||[])[0];
+  const st=document.getElementById("status");
+  if(latest){
+    st.className="status"+(latest.directCount>0?" alert":"");
+    st.innerHTML='<div class="big">'+(latest.directCount>0?"發現直接相關資安事件（"+latest.directCount+" 件）":"未發現直接相關資安事件（0 件）")+'</div>'+
+      '<p>最近檢查：'+esc(fmt(latest.checkedAt))+'（Asia/Taipei）<br>搜尋範圍：公開網路 ＋ 暗網公開情報</p>'+
+      (latest.summary?'<p>'+esc(latest.summary)+'</p>':"");
+  }
+  document.getElementById("checks").innerHTML=(d.checks||[]).map(c=>
+    '<div class="check"><strong>'+esc(fmt(c.checkedAt))+'</strong>｜直接事件 '+c.directCount+' 件｜相關事件 '+(c.relatedCount??0)+' 件｜例行紀錄 '+(c.routineCount??0)+' 件'+
+    (c.summary?'<div>'+esc(c.summary)+'</div>':"")+'</div>').join("");
+  render();
+}).catch(()=>{document.getElementById("status").innerHTML='<div class="big">資料載入失敗，請稍後重新整理。</div>';});
+["q","cat","from","to"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(DATA)render();}));
+</script>
+</body></html>
