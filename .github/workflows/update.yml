@@ -5,6 +5,7 @@ on:
     # 07:17 and 12:17 Asia/Taipei (UTC+8), shortly after each check time
     - cron: "17 23 * * *"
     - cron: "17 4 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions:
