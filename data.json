@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T04:18:16.242433Z",
+ "updatedAt": "2026-12-26T08:18:39.347127Z",
  "targets": [
   "農田水利署臺中管理處",
   "tch.ia.gov.tw",
@@ -7,6 +7,15 @@
  ],
  "schedule": "每天 07:00 與 12:00（Asia/Taipei）",
  "checks": [
+  {
+   "checkedAt": "2026-12-26T08:18:39.347127Z",
+   "directCount": 0,
+   "relatedCount": 0,
+   "routineCount": 0,
+   "resultCount": 0,
+   "summary": "自動掃描未發現公開報導直接指出農田水利署臺中管理處、tch.ia.gov.tw 或 iatch.nat.gov.tw 發生資安事件。",
+   "findings": []
+  },
   {
    "checkedAt": "2026-12-26T04:18:16.242433Z",
    "directCount": 0,
