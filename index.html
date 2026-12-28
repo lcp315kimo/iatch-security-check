@@ -88,7 +88,7 @@ function render(){
     (f.reason?'<div>'+esc(f.reason)+'</div>':"")+'</article>').join("")
     :'<p class="muted">沒有符合條件的紀錄。</p>';
 }
-fetch("data.json").then(r=>r.json()).then(d=>{
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d;
   const latest=(d.checks||[])[0];
   const st=document.getElementById("status");
